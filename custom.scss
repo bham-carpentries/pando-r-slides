@@ -64,6 +64,11 @@ $code-color: $brand-blue;
   line-height: 1.25;
 }
 
+// Smaller text
+.reveal .small {
+  font-size: 0.8em;
+}
+
 .reveal .muted {
   color: #666666;
   font-size: 0.7em;

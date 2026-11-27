@@ -42,7 +42,6 @@ countdown:
 - **Benchmark**: compare alternatives with **bench**
 - **Recognise**: spot coding patterns that are known to be slow
 - **Rewrite**: speed up a bottleneck without changing its output
-
 ## Setup check
 
 ```r
@@ -389,6 +388,8 @@ expect_*(greeting("Ella"), "Hello Ella")
 ```
 
 Which `expect_*()` functions make these tests pass?
+
+[*BONUS: There are multiple `expect_*` functions that pass for q3. How many can you find? Which one is the best choice in this case and why?*]{.small}
 
 <!-- ======================================================================= -->
 
