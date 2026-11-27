@@ -518,7 +518,9 @@ R copies an object only when you **modify** one that has **more than one name**
 - Copies cost time and memory, especially in loops
 - `tracemem()` shows you when copies happen
 
-<p class="muted">RStudio's Environment pane can cause extra copies</p>
+::: {.callout-caution}
+RStudio's Environment pane can cause extra copies. Run R in a terminal instead when using `tracemem()`.
+:::
 
 ## Avoid unnecessary objects
 
