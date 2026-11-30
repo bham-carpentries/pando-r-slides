@@ -205,17 +205,6 @@ profvis(top_level())
 
 `<GC>` = garbage collector
 
-## Monopoly {.exercise}
-
-{{< countdown minutes=5 id="timer-3" >}}
-
-```r
-library(efficient)
-profvis(simulate_monopoly(10000))
-```
-
-Which parts of the code are slow?
-
 ## Travelling salesperson {.exercise}
 
 {{< countdown minutes=10 id="timer-4" >}}
@@ -303,12 +292,19 @@ What does "big" mean for your data?
 `gl(n, k)`: a factor with `n` levels, each repeated `k` times
 
 ```r
-gl(2, 3)
-#> [1] 1 1 1 2 2 2
-#> Levels: 1 2
+bp <- bench::press(
+  n = c(10, 100, 1000), 
+  k = c(100, 10, 1),
+  bench::mark(gl(n, k))
+)
 ```
 
-Looking at `bp`, does increasing `n` or `k` have the bigger impact on speed?
+Looking at `bp`:
+
+1. For each fixed value of `n`, what is the effect of increasing `k`?
+2. For each fixed value of `k`, what is the effect of increasing `n`?
+3. Increasing which of `n` (number of levels) or `k` (number of replications) has the biggest impact on the performance of `gl()`?
+
 
 <!-- ======================================================================= -->
 
@@ -425,16 +421,6 @@ for (i in seq_along(x)) {
 
 How many function calls does the loop make?
 
-## Loop vs vector {.exercise}
-
-{{< countdown minutes=10 id="timer-8" >}}
-
-Use `bench::mark()` to compare `x <- x + 1` with the `for` loop.
-
-Try different lengths of `x`.
-
-<p class="muted">Tip: wrap each version in a function</p>
-
 ## Vectorisation
 
 Work on whole vectors, not individual elements
@@ -454,8 +440,6 @@ $$
 $$
 
 Benchmark it against `var()` with `x <- runif(10000)`.
-
-Why is `var()` faster?
 
 ## Logical operators
 
@@ -553,15 +537,46 @@ RStudio's Environment pane can cause extra copies. Run R in a terminal instead w
 - Which will scale best as `n` increases? Worst?
 - Check with `bench::mark()`. At what `n` do differences appear?
 
-## Monopoly revisited {.exercise}
+<!-- ======================================================================= -->
 
-{{< countdown minutes=20 id="timer-11" >}}
+# Monopoly {background-color="#1a4f8b"}
 
-1. Copy `View(move_square)` into `move_square2()`, speed it up
-2. Benchmark with this, then compare `profvis()` for both:
+## 
+
+![](images/monopoly.jpeg){fig-align="center" fig-alt="A classic Monopoly board"}
+
+## Profiling {.exercise}
+
+{{< countdown minutes=5 id="timer-3" >}}
 
 ```r
-run <- function(n, fun) {
+library(efficient)
+profvis(simulate_monopoly(10000))
+```
+
+Explore the output, looking at least three levels up in the call-stack. 
+
+- Which parts of the code are slow? 
+- Which functions account for most of the total run-time? 
+- Which functions use the most memory?
+
+## Optimising {.exercise}
+
+{{< countdown minutes=15 id="timer-3" >}}
+
+Most time in `simulate_monopoly()` is spent in the function `move_square()`. 
+
+1. Use `View(move_square)` to view the source code. Copy the code to a new .R file and rename the function `move_square2`. 
+2. Edit `move_square2()` to speed up the bottlenecks identified in the previous challenge within that function.
+
+## Benchmarking {.exercise}
+
+{{< countdown minutes=5 id="timer-3" >}}
+
+Copy this wrapper function to run a specified move square function `n` times with different seeds:
+
+```r
+run <- function(n, fun){
   x <- numeric(n)
   for (i in seq_len(n)) {
     set.seed(i)
@@ -569,9 +584,11 @@ run <- function(n, fun) {
   }
   x
 }
-n <- 1000
-bench::mark(run(n, move_square), run(n, move_square2))
 ```
+
+Benchmark running `move_square()` 1000 times compared to running `move_square2()` 1000 times. 
+
+{{< countdown minutes=15 id="timer-3" >}}
 
 <!-- ======================================================================= -->
 
