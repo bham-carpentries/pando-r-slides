@@ -102,7 +102,7 @@
     code span.vs { color: #032f62; } /* VerbatimString */
     code span.wa { color: #ff5555; } /* Warning */
   </style>
-  <link rel="stylesheet" href="index_files/libs/revealjs/dist/theme/quarto-e7fda003a2c8075b95608cb3dd578924.css">
+  <link rel="stylesheet" href="index_files/libs/revealjs/dist/theme/quarto-d9c9d339492ae3071787ec4ec8c633a0.css">
   <link href="index_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="index_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="index_files/libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -239,11 +239,8 @@ But first: find out <em>where</em> the time goes
 <li><strong>Profile</strong>: find the slow parts with <strong>profvis</strong></li>
 <li><strong>Benchmark</strong>: compare alternatives with <strong>bench</strong></li>
 <li><strong>Recognise</strong>: spot coding patterns that are known to be slow</li>
-<li><strong>Rewrite</strong>: speed up a bottleneck without changing its output</li>
+<li><strong>Rewrite</strong>: speed up a bottleneck without changing its output ## Setup check</li>
 </ul>
-</section>
-<section id="setup-check" class="slide level2">
-<h2>Setup check</h2>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(</span>
 <span id="cb1-2"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="fu">c</span>(<span class="st">"profvis"</span>, <span class="st">"bench"</span>, <span class="st">"tinytest"</span>, <span class="st">"futurize"</span>, <span class="st">"tictoc"</span>)</span>
 <span id="cb1-3"><a href="" aria-hidden="true" tabindex="-1"></a>)</span>
@@ -386,15 +383,28 @@ Results vary a little each run
 <h2>Follow along</h2>
 <ol type="1">
 <li>Create an RStudio project</li>
+</ol>
+<div class="callout callout-caution callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Caution</strong></p>
+</div>
+<div class="callout-content">
+<p>Use RStudio, not Positron, for profiling.</p>
+<p>Profiling will run in Positron, but give wildly inaccurate results.</p>
+</div>
+</div>
+</div>
+<ol start="2" type="1">
 <li>Download <a href="https://bham-carpentries.github.io/pando-r/files/profiling-example-1.R">profiling-example-1.R</a> into it</li>
 <li>Create <code>profiling.R</code>:</li>
 </ol>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(profvis)</span>
 <span id="cb3-2"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"profiling-example-1.R"</span>)</span>
 <span id="cb3-3"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">profvis</span>(<span class="fu">top_level</span>())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p class="muted">
-Use RStudio, not Positron, for profiling
-</p>
 </section>
 <section id="the-flame-graph" class="slide level2">
 <h2>The flame graph</h2>
@@ -409,20 +419,12 @@ Use RStudio, not Positron, for profiling
 
 <img data-src="images/memory-profiling.png" alt="profvis output for a loop that grows a vector with c(), showing large memory allocation and time in <GC>." class="r-stretch"><p><code>&lt;GC&gt;</code> = garbage collector</p>
 </section>
-<section id="monopoly" class="slide level2 exercise">
-<h2>Monopoly</h2>
-<countdown-timer id="timer-3" minutes="05" seconds="00" class="countdown" warn-when="0" update-every="1" play-sound="false" blink-colon="false" start-immediately="false" tabindex="0" style="right: 0;bottom: 0;">
- </countdown-timer>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(efficient)</span>
-<span id="cb4-2"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">profvis</span>(<span class="fu">simulate_monopoly</span>(<span class="dv">10000</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Which parts of the code are slow?</p>
-</section>
 <section id="travelling-salesperson" class="slide level2 exercise">
 <h2>Travelling salesperson</h2>
 <countdown-timer id="timer-4" minutes="10" seconds="00" class="countdown" warn-when="0" update-every="1" play-sound="false" blink-colon="false" start-immediately="false" tabindex="0" style="right: 0;bottom: 0;">
  </countdown-timer>
 <p>Download <a href="https://bham-carpentries.github.io/pando-r/files/travelling-salesperson.R">travelling-salesperson.R</a></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">profvis</span>(<span class="fu">travelling_salesperson</span>(n_cities))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">profvis</span>(<span class="fu">travelling_salesperson</span>(n_cities))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
 <li>Where is most of the time spent?</li>
 <li>Which parts use lots of memory?</li>
@@ -481,23 +483,23 @@ Too slow? Press <kbd>Esc</kbd> or the red stop button
 <countdown-timer id="timer-5" minutes="05" seconds="00" class="countdown" warn-when="0" update-every="1" play-sound="false" blink-colon="false" start-immediately="false" tabindex="0" style="right: 0;bottom: 0;">
  </countdown-timer>
 <p>How will these rank on speed? Check with <code>bench::mark()</code>.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">sqrt</span>(x)</span>
-<span id="cb6-2"><a href="" aria-hidden="true" tabindex="-1"></a>x <span class="sc">^</span> <span class="fl">0.5</span></span>
-<span id="cb6-3"><a href="" aria-hidden="true" tabindex="-1"></a>x <span class="sc">^</span> (<span class="dv">1</span><span class="sc">/</span><span class="dv">2</span>)</span>
-<span id="cb6-4"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">exp</span>(<span class="fu">log</span>(x) <span class="sc">/</span> <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">sqrt</span>(x)</span>
+<span id="cb5-2"><a href="" aria-hidden="true" tabindex="-1"></a>x <span class="sc">^</span> <span class="fl">0.5</span></span>
+<span id="cb5-3"><a href="" aria-hidden="true" tabindex="-1"></a>x <span class="sc">^</span> (<span class="dv">1</span><span class="sc">/</span><span class="dv">2</span>)</span>
+<span id="cb5-4"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">exp</span>(<span class="fu">log</span>(x) <span class="sc">/</span> <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="benchmarking-more-than-one-line" class="slide level2">
 <h2>Benchmarking more than one line</h2>
 <p>Wrap each version in a function:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="" aria-hidden="true" tabindex="-1"></a>fun1 <span class="ot">&lt;-</span> <span class="cf">function</span>() {</span>
-<span id="cb7-2"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="co"># some code</span></span>
-<span id="cb7-3"><a href="" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb7-4"><a href="" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-5"><a href="" aria-hidden="true" tabindex="-1"></a>fun2 <span class="ot">&lt;-</span> <span class="cf">function</span>() {</span>
-<span id="cb7-6"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="co"># some other code</span></span>
-<span id="cb7-7"><a href="" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb7-8"><a href="" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-9"><a href="" aria-hidden="true" tabindex="-1"></a>bench<span class="sc">::</span><span class="fu">mark</span>(<span class="fu">fun1</span>(), <span class="fu">fun2</span>())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="" aria-hidden="true" tabindex="-1"></a>fun1 <span class="ot">&lt;-</span> <span class="cf">function</span>() {</span>
+<span id="cb6-2"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="co"># some code</span></span>
+<span id="cb6-3"><a href="" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb6-4"><a href="" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-5"><a href="" aria-hidden="true" tabindex="-1"></a>fun2 <span class="ot">&lt;-</span> <span class="cf">function</span>() {</span>
+<span id="cb6-6"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="co"># some other code</span></span>
+<span id="cb6-7"><a href="" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb6-8"><a href="" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-9"><a href="" aria-hidden="true" tabindex="-1"></a>bench<span class="sc">::</span><span class="fu">mark</span>(<span class="fu">fun1</span>(), <span class="fu">fun2</span>())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="benchpress" class="slide level2">
 <h2><code>bench::press()</code></h2>
@@ -513,10 +515,17 @@ Too slow? Press <kbd>Esc</kbd> or the red stop button
 <countdown-timer id="timer-6" minutes="05" seconds="00" class="countdown" warn-when="0" update-every="1" play-sound="false" blink-colon="false" start-immediately="false" tabindex="0" style="right: 0;bottom: 0;">
  </countdown-timer>
 <p><code>gl(n, k)</code>: a factor with <code>n</code> levels, each repeated <code>k</code> times</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">gl</span>(<span class="dv">2</span>, <span class="dv">3</span>)</span>
-<span id="cb8-2"><a href="" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] 1 1 1 2 2 2</span></span>
-<span id="cb8-3"><a href="" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Levels: 1 2</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Looking at <code>bp</code>, does increasing <code>n</code> or <code>k</code> have the bigger impact on speed?</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="" aria-hidden="true" tabindex="-1"></a>bp <span class="ot">&lt;-</span> bench<span class="sc">::</span><span class="fu">press</span>(</span>
+<span id="cb7-2"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="at">n =</span> <span class="fu">c</span>(<span class="dv">10</span>, <span class="dv">100</span>, <span class="dv">1000</span>), </span>
+<span id="cb7-3"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="at">k =</span> <span class="fu">c</span>(<span class="dv">100</span>, <span class="dv">10</span>, <span class="dv">1</span>),</span>
+<span id="cb7-4"><a href="" aria-hidden="true" tabindex="-1"></a>  bench<span class="sc">::</span><span class="fu">mark</span>(<span class="fu">gl</span>(n, k))</span>
+<span id="cb7-5"><a href="" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Looking at <code>bp</code>:</p>
+<ol type="1">
+<li>For each fixed value of <code>n</code>, what is the effect of increasing <code>k</code>?</li>
+<li>For each fixed value of <code>k</code>, what is the effect of increasing <code>n</code>?</li>
+<li>Increasing which of <code>n</code> (number of levels) or <code>k</code> (number of replications) has the biggest impact on the performance of <code>gl()</code>?</li>
+</ol>
 <!-- ======================================================================= -->
 </section></section>
 <section>
@@ -545,7 +554,7 @@ Too slow? Press <kbd>Esc</kbd> or the red stop button
 <div class="columns">
 <div class="column" style="width:50%;">
 <p><strong>C</strong></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb9-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> a <span class="op">=</span> <span class="dv">1</span><span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb8-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> a <span class="op">=</span> <span class="dv">1</span><span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
 <li>Raw data</li>
 <li>Compiled to machine code</li>
@@ -553,7 +562,7 @@ Too slow? Press <kbd>Esc</kbd> or the red stop button
 </ul>
 </div><div class="column" style="width:50%;">
 <p><strong>R</strong></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="" aria-hidden="true" tabindex="-1"></a>a <span class="ot">&lt;-</span> <span class="dv">1</span>L</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="" aria-hidden="true" tabindex="-1"></a>a <span class="ot">&lt;-</span> <span class="dv">1</span>L</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
 <li>Everything is an object</li>
 <li>Interpreted</li>
@@ -587,19 +596,20 @@ Tell R <em>what</em> you want,<br>let it work out <em>how</em>
 <h2><code>expect_*()</code></h2>
 <countdown-timer id="timer-7" minutes="10" seconds="00" class="countdown" warn-when="0" update-every="1" play-sound="false" blink-colon="false" start-immediately="false" tabindex="0" style="right: 0;bottom: 0;">
  </countdown-timer>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="" aria-hidden="true" tabindex="-1"></a>is_bigger <span class="ot">&lt;-</span> <span class="cf">function</span>(a, b) {</span>
-<span id="cb11-2"><a href="" aria-hidden="true" tabindex="-1"></a>  a <span class="sc">&gt;</span> b</span>
-<span id="cb11-3"><a href="" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb11-4"><a href="" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-5"><a href="" aria-hidden="true" tabindex="-1"></a>greeting <span class="ot">&lt;-</span> <span class="cf">function</span>(name) {</span>
-<span id="cb11-6"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="fu">stopifnot</span>(<span class="fu">is.character</span>(name))</span>
-<span id="cb11-7"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="fu">paste</span>(<span class="st">"Hello"</span>, name)</span>
-<span id="cb11-8"><a href="" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb11-9"><a href="" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-10"><a href="" aria-hidden="true" tabindex="-1"></a>expect_<span class="sc">*</span>(<span class="fu">is_bigger</span>(<span class="dv">6</span>, <span class="dv">3</span>))</span>
-<span id="cb11-11"><a href="" aria-hidden="true" tabindex="-1"></a>expect_<span class="sc">*</span>(<span class="fu">greeting</span>(<span class="dv">6</span>))</span>
-<span id="cb11-12"><a href="" aria-hidden="true" tabindex="-1"></a>expect_<span class="sc">*</span>(<span class="fu">greeting</span>(<span class="st">"Ella"</span>), <span class="st">"Hello Ella"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="" aria-hidden="true" tabindex="-1"></a>is_bigger <span class="ot">&lt;-</span> <span class="cf">function</span>(a, b) {</span>
+<span id="cb10-2"><a href="" aria-hidden="true" tabindex="-1"></a>  a <span class="sc">&gt;</span> b</span>
+<span id="cb10-3"><a href="" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb10-4"><a href="" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-5"><a href="" aria-hidden="true" tabindex="-1"></a>greeting <span class="ot">&lt;-</span> <span class="cf">function</span>(name) {</span>
+<span id="cb10-6"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="fu">stopifnot</span>(<span class="fu">is.character</span>(name))</span>
+<span id="cb10-7"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="fu">paste</span>(<span class="st">"Hello"</span>, name)</span>
+<span id="cb10-8"><a href="" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb10-9"><a href="" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-10"><a href="" aria-hidden="true" tabindex="-1"></a>expect_<span class="sc">*</span>(<span class="fu">is_bigger</span>(<span class="dv">6</span>, <span class="dv">3</span>))</span>
+<span id="cb10-11"><a href="" aria-hidden="true" tabindex="-1"></a>expect_<span class="sc">*</span>(<span class="fu">greeting</span>(<span class="dv">6</span>))</span>
+<span id="cb10-12"><a href="" aria-hidden="true" tabindex="-1"></a>expect_<span class="sc">*</span>(<span class="fu">greeting</span>(<span class="st">"Ella"</span>), <span class="st">"Hello Ella"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Which <code>expect_*()</code> functions make these tests pass?</p>
+<p><span class="small"><em>BONUS: There are multiple <code>expect_*</code> functions that pass for q3. How many can you find? Which one is the best choice in this case and why?</em></span></p>
 <!-- ======================================================================= -->
 </section></section>
 <section>
@@ -616,22 +626,12 @@ Get to the underlying C code<br>as quickly as possible
 </section>
 <section id="counting-function-calls" class="slide level2 discussion">
 <h2>Counting function calls</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> x <span class="sc">+</span> <span class="dv">1</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> x <span class="sc">+</span> <span class="dv">1</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>vs</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (i <span class="cf">in</span> <span class="fu">seq_along</span>(x)) {</span>
-<span id="cb13-2"><a href="" aria-hidden="true" tabindex="-1"></a>  x[i] <span class="ot">&lt;-</span> x[i] <span class="sc">+</span> <span class="dv">1</span></span>
-<span id="cb13-3"><a href="" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (i <span class="cf">in</span> <span class="fu">seq_along</span>(x)) {</span>
+<span id="cb12-2"><a href="" aria-hidden="true" tabindex="-1"></a>  x[i] <span class="ot">&lt;-</span> x[i] <span class="sc">+</span> <span class="dv">1</span></span>
+<span id="cb12-3"><a href="" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>How many function calls does the loop make?</p>
-</section>
-<section id="loop-vs-vector" class="slide level2 exercise">
-<h2>Loop vs vector</h2>
-<countdown-timer id="timer-8" minutes="10" seconds="00" class="countdown" warn-when="0" update-every="1" play-sound="false" blink-colon="false" start-immediately="false" tabindex="0" style="right: 0;bottom: 0;">
- </countdown-timer>
-<p>Use <code>bench::mark()</code> to compare <code>x &lt;- x + 1</code> with the <code>for</code> loop.</p>
-<p>Try different lengths of <code>x</code>.</p>
-<p class="muted">
-Tip: wrap each version in a function
-</p>
 </section>
 <section id="vectorisation" class="slide level2">
 <h2>Vectorisation</h2>
@@ -651,7 +651,6 @@ Tip: wrap each version in a function
 \mathrm{Var}(x) = \frac{1}{n-1}\sum_{i=1}^n(x_i - \bar{x})^2
 \]</span></p>
 <p>Benchmark it against <code>var()</code> with <code>x &lt;- runif(10000)</code>.</p>
-<p>Why is <code>var()</code> faster?</p>
 </section>
 <section id="logical-operators" class="slide level2">
 <h2>Logical operators</h2>
@@ -760,8 +759,8 @@ Check the help pages!
 </section>
 <section id="names-point-to-objects" class="slide level2">
 <h2>Names point to objects</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>)</span>
-<span id="cb14-2"><a href="" aria-hidden="true" tabindex="-1"></a>y <span class="ot">&lt;-</span> x</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>)</span>
+<span id="cb13-2"><a href="" aria-hidden="true" tabindex="-1"></a>y <span class="ot">&lt;-</span> x</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>One object, two names: <strong>no copy</strong></p>
 </section>
 <section id="copy-on-modify" class="slide level2">
@@ -772,9 +771,19 @@ Check the help pages!
 <li>Copies cost time and memory, especially in loops</li>
 <li><code>tracemem()</code> shows you when copies happen</li>
 </ul>
-<p class="muted">
-RStudio’s Environment pane can cause extra copies
-</p>
+<div class="callout callout-caution callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Caution</strong></p>
+</div>
+<div class="callout-content">
+<p>RStudio’s Environment pane can cause extra copies. Run R in a terminal instead when using <code>tracemem()</code>.</p>
+</div>
+</div>
+</div>
 </section>
 <section id="avoid-unnecessary-objects" class="slide level2">
 <h2>Avoid unnecessary objects</h2>
@@ -812,25 +821,56 @@ RStudio’s Environment pane can cause extra copies
 <li>Which will scale best as <code>n</code> increases? Worst?</li>
 <li>Check with <code>bench::mark()</code>. At what <code>n</code> do differences appear?</li>
 </ul>
+<!-- ======================================================================= -->
+</section></section>
+<section>
+<section id="monopoly" class="title-slide slide level1 center" data-background-color="#1a4f8b">
+<h1>Monopoly</h1>
+
 </section>
-<section id="monopoly-revisited" class="slide level2 exercise">
-<h2>Monopoly revisited</h2>
-<countdown-timer id="timer-11" minutes="20" seconds="00" class="countdown" warn-when="0" update-every="1" play-sound="false" blink-colon="false" start-immediately="false" tabindex="0" style="right: 0;bottom: 0;">
+<section id="section" class="slide level2">
+<h2></h2>
+
+<img data-src="images/monopoly.jpeg" class="quarto-figure quarto-figure-center r-stretch" alt="A classic Monopoly board"></section>
+<section id="profiling" class="slide level2 exercise">
+<h2>Profiling</h2>
+<countdown-timer id="timer-3" minutes="05" seconds="00" class="countdown" warn-when="0" update-every="1" play-sound="false" blink-colon="false" start-immediately="false" tabindex="0" style="right: 0;bottom: 0;">
  </countdown-timer>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(efficient)</span>
+<span id="cb14-2"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">profvis</span>(<span class="fu">simulate_monopoly</span>(<span class="dv">10000</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Explore the output, looking at least three levels up in the call-stack.</p>
+<ul>
+<li>Which parts of the code are slow?</li>
+<li>Which functions account for most of the total run-time?</li>
+<li>Which functions use the most memory?</li>
+</ul>
+</section>
+<section id="optimising" class="slide level2 exercise">
+<h2>Optimising</h2>
+<countdown-timer id="timer-3" minutes="15" seconds="00" class="countdown" warn-when="0" update-every="1" play-sound="false" blink-colon="false" start-immediately="false" tabindex="0" style="right: 0;bottom: 0;">
+ </countdown-timer>
+<p>Most time in <code>simulate_monopoly()</code> is spent in the function <code>move_square()</code>.</p>
 <ol type="1">
-<li>Copy <code>View(move_square)</code> into <code>move_square2()</code>, speed it up</li>
-<li>Benchmark with this, then compare <code>profvis()</code> for both:</li>
+<li>Use <code>View(move_square)</code> to view the source code. Copy the code to a new .R file and rename the function <code>move_square2</code>.</li>
+<li>Edit <code>move_square2()</code> to speed up the bottlenecks identified in the previous challenge within that function.</li>
 </ol>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="" aria-hidden="true" tabindex="-1"></a>run <span class="ot">&lt;-</span> <span class="cf">function</span>(n, fun) {</span>
+</section>
+<section id="benchmarking" class="slide level2 exercise">
+<h2>Benchmarking</h2>
+<countdown-timer id="timer-3" minutes="05" seconds="00" class="countdown" warn-when="0" update-every="1" play-sound="false" blink-colon="false" start-immediately="false" tabindex="0" style="right: 0;bottom: 0;">
+ </countdown-timer>
+<p>Copy this wrapper function to run a specified move square function <code>n</code> times with different seeds:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="" aria-hidden="true" tabindex="-1"></a>run <span class="ot">&lt;-</span> <span class="cf">function</span>(n, fun){</span>
 <span id="cb15-2"><a href="" aria-hidden="true" tabindex="-1"></a>  x <span class="ot">&lt;-</span> <span class="fu">numeric</span>(n)</span>
 <span id="cb15-3"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (i <span class="cf">in</span> <span class="fu">seq_len</span>(n)) {</span>
 <span id="cb15-4"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="fu">set.seed</span>(i)</span>
 <span id="cb15-5"><a href="" aria-hidden="true" tabindex="-1"></a>    x[i] <span class="ot">&lt;-</span> <span class="fu">fun</span>(<span class="dv">1</span>)</span>
 <span id="cb15-6"><a href="" aria-hidden="true" tabindex="-1"></a>  }</span>
 <span id="cb15-7"><a href="" aria-hidden="true" tabindex="-1"></a>  x</span>
-<span id="cb15-8"><a href="" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb15-9"><a href="" aria-hidden="true" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="dv">1000</span></span>
-<span id="cb15-10"><a href="" aria-hidden="true" tabindex="-1"></a>bench<span class="sc">::</span><span class="fu">mark</span>(<span class="fu">run</span>(n, move_square), <span class="fu">run</span>(n, move_square2))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb15-8"><a href="" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Benchmark running <code>move_square()</code> 1000 times compared to running <code>move_square2()</code> 1000 times.</p>
+<countdown-timer id="timer-3" minutes="15" seconds="00" class="countdown" warn-when="0" update-every="1" play-sound="false" blink-colon="false" start-immediately="false" tabindex="0" style="right: 0;bottom: 0;">
+ </countdown-timer>
 <!-- ======================================================================= -->
 </section></section>
 <section>
