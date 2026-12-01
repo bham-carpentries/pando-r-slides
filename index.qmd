@@ -639,24 +639,6 @@ Use `copy()` if you need an independent table
 2. If you must loop, work on a plain vector, write back once
 3. Better still: vectorise
 
-## Speed up a loop {.exercise}
-
-{{< countdown minutes=10 id="timer-12" >}}
-
-```r
-flag_high <- function(d, threshold = 0.9) {
-  d$high <- FALSE
-  for (i in seq_len(nrow(d))) {
-    if (d$value[i] > threshold) d[i, "high"] <- TRUE
-  }
-  d
-}
-
-small_df <- df[1:10000, ]
-small_tb <- tb[1:10000, ]
-```
-
-Write a version with no loop. How much faster is it? How much less memory?
 
 ## Reading files
 
@@ -668,13 +650,48 @@ Write a version with no loop. How much faster is it? How much less memory?
 
 `data.table` is multithreaded: `getDTthreads()`
 
+## Grouped summaries {.exercise}
+
+{{< countdown minutes=10 id="timer-13" >}}
+
+```{r, echo=FALSE}
+library(dplyr)
+library(data.table)
+```
+
+```{r example-data, cache=TRUE, echo=FALSE}
+set.seed(42)
+n <- 1e6
+make_data <- function(n) {
+   data.frame(
+      id    = sample(n),
+      group = sample(letters, n, replace = TRUE),
+      site  = sample(1e5, n, replace = TRUE),
+      value = runif(n)
+   )
+}
+df <- make_data(n)
+tb <- as_tibble(df)
+dt <- as.data.table(df)
+```
+
+```{r echo=TRUE}
+base_res <- tapply(df$value, df$group, mean)
+dplyr_res <- tb |>
+  summarise(m = mean(value), .by = group) 
+dt_res <- dt[, .(m = mean(value)), by = group]
+```
+
+1. Use `bench::mark()` to compare the three approaches above. Why do you need `check = FALSE`?
+2. Check that the three approaches give the same means. Look at each result first: what class is it, and what order are the groups in?
+3. Repeat the benchmark grouping by `site` (100,000 sites) instead of `group` (26 groups). What difference does this make?
+
 ## Benchmarking fairly
 
 1. Results may not be identical: check separately
 2. By-reference code changes the input
-3. Repeated runs can get faster (indexes)
+3. Size matters: benchmark at realistic scale
 4. `mem_alloc` misses memory allocated in C
-5. Size matters: benchmark at realistic scale
 
 ## Choosing a data structure
 
