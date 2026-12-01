@@ -126,6 +126,13 @@ Think of an R project you've worked on.
 - How would you find out?
 - What would be a good test case?
 
+## Introduction to profiling {.keypoint}
+
+- Profiling is a relatively quick process to analyse where time is being spent and identify bottlenecks during a program's execution.
+- Code should be profiled when ready for deployment if it will be running for more than a few minutes during its lifetime.
+- The standard package for profiling in R is **profvis**.
+- A representative test-case should be profiled. 
+
 <!-- ======================================================================= -->
 
 # Profiling with profvis {background-color="#1a4f8b"}
@@ -221,6 +228,11 @@ profvis(travelling_salesperson(n_cities))
 
 <p class="muted">Too slow? Press <kbd>Esc</kbd> or the red stop button</p>
 
+## Profiling with profvis {.keypoint}
+
+- R code can be profiled with the `profvis()` function from the **profvis** package.
+- Profiling output displays the nested call hierarchy, along with time taken to run and memory allocated and released.
+
 <!-- ======================================================================= -->
 
 # Microbenchmarking {background-color="#1a4f8b"}
@@ -305,6 +317,12 @@ Looking at `bp`:
 2. For each fixed value of `k`, what is the effect of increasing `n`?
 3. Increasing which of `n` (number of levels) or `k` (number of replications) has the biggest impact on the performance of `gl()`?
 
+## Microbenchmarking {.keypoint}
+
+- Microbenchmarking is the most accurate way to compare the execution time of different R expressions that produce the same result
+- **bench** is a powerful package for microbenchmarking R code
+- `bench::mark()` compares the performance of different expressions
+- `bench::press()` compares the performance of the same expression over a grid of different parameters
 
 <!-- ======================================================================= -->
 
@@ -393,6 +411,12 @@ Which `expect_*()` functions make these tests pass?
 
 [*BONUS: There are multiple `expect_*` functions that pass for q3. How many can you find? Which one is the best choice in this case and why?*]{.small}
 
+## Intro to optimisation {.keypoint}
+
+- When considering optimisation it is important to focus on the potential impact, both to the performance and maintainability of the code.
+- Write tests to ensure that an expression or function produces an expected/correct output
+- Rerun the tests after any changes to the implementation of the functions, to ensure the output is still correct.
+
 <!-- ======================================================================= -->
 
 # Base R optimisations {background-color="#1a4f8b"}
@@ -479,6 +503,12 @@ For numeric matrices and data frames, specialised functions are faster than `app
 
 <p class="muted">Check the help pages!</p>
 
+## Base R optimisations {.keypoint}
+
+- Avoid extraneous function calls - get to the underlying C code as fast as possible
+- Think in terms of whole vectors rather than individual elements, and take advantage of R's built-in vectorisation
+- Look at the help pages for base R functions to see if they contain any arguments or alternative versions which might speed-up calculations.
+
 <!-- ======================================================================= -->
 
 # Memory management {background-color="#1a4f8b"}
@@ -537,9 +567,18 @@ RStudio's Environment pane can cause extra copies. Run R in a terminal instead w
 - Which will scale best as `n` increases? Worst?
 - Check with `bench::mark()`. At what `n` do differences appear?
 
+## Memory management {.keypoint}
+
+- Names point to objects in memory. R copies an object only when you modify one that has more than one name (copy-on-modify).
+- Use `tracemem()` to see when R copies an object.
+- Avoid creating objects unnecessarily.
+- Use the simplest data structure for your needs.
+- Do not grow objects. Create them directly if you can. Otherwise, pre-allocate the memory before running a loop.
+
+
 <!-- ======================================================================= -->
 
-# Monopoly {background-color="#1a4f8b"}
+# Case study: Monopoly {background-color="#1a4f8b"}
 
 ## 
 
@@ -711,6 +750,14 @@ Write dplyr, run data.table
 - Would changing the data structure help, or changing *how* you use it?
 - What would switching cost you?
 
+## Data frames {.keypoint}
+
+- `data.frame`, `tibble` and `data.table` are all lists of column vectors. 
+- `data.frame` and `tibble` use copy-on-modify:
+- `data.table`'s `:=` and `set()` modify in place
+- Modifying a table element by element in a loop is slow: extract column as a vector or, better, use vectorised operations.
+- For grouping, joining, sorting and reading large files, `data.table` is usually fastest. 
+
 <!-- ======================================================================= -->
 
 # Parallel computing {background-color="#1a4f8b"}
@@ -758,6 +805,11 @@ How large does `N` need to be for parallel to be worth it?
 
 <!-- ======================================================================= -->
 
+## Parallel computing {.keypoint}
+
+- Parallelising code can speed up the wall time
+- The **futurize** package makes it incredibly simple to parallelise map-reduce code
+
 # Good software engineering practices {background-color="#1a4f8b"}
 
 [Episode page](https://bham-carpentries.github.io/pando-r/software-engineering.html){.episode-link}
@@ -802,6 +854,12 @@ Only helps linear algebra · may clash with parallel code
 
 <!-- ======================================================================= -->
 
+## Good practices {.keypoint}
+
+- Keep your R version and R packages up-to-date
+- Look for existing packages which already implement solutions to the bottlenecks you face
+- Switch your BLAS library if your bottleneck is in linear algebra
+
 # Next steps {background-color="#1a4f8b"}
 
 [Episode page](https://bham-carpentries.github.io/pando-r/next-steps.html){.episode-link}
@@ -818,6 +876,11 @@ Rewrite the bottleneck in a compiled language, call it from R
 - **C++** with [**Rcpp**](https://www.rcpp.org): mature, widely used
 - **Rust** with [**rextendr**](https://extendr.rs/rextendr/): newer, memory-safe
 
+## Next steps {.keypoint}
+
+- [Advanced R](https://adv-r.hadley.nz) and [Efficient R Programming](https://csgillespie.github.io/efficientR/) 
+- Rewrite bottlenecks in a compiled language and interface to it in R (either C++ with Rcpp or Rust with rextendr)
+
 ## Summary
 
 1. **Profile** to find the bottleneck
@@ -825,6 +888,5 @@ Rewrite the bottleneck in a compiled language, call it from R
 3. **Optimise**: vectorise, don't grow, simple data structures
 4. **Benchmark** to check it's actually faster
 
-. . .
 
 <p class="big">[bham-carpentries.github.io/pando-r](https://bham-carpentries.github.io/pando-r/)</p>

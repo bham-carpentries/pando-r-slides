@@ -3,6 +3,7 @@
 $brand-blue: #1a4f8b;
 $brand-teal: #0f7c7a;
 $exercise-accent: #b5541b;
+$keypoint-accent: #19A5Ac;
 
 $body-bg: #ffffff;
 $body-color: #222222;
@@ -40,10 +41,14 @@ $code-color: $brand-blue;
   margin-top: 1.5em;
 }
 
-// Exercise and discussion slides
+// Exercise, discussion and keypoints slides
 .reveal .slide.exercise h2,
 .reveal .slide.discussion h2 {
   color: $exercise-accent;
+}
+
+.reveal .slide.keypoint h2 {
+  color: $keypoint-accent;
 }
 
 .reveal .slide.exercise h2::before {
@@ -53,6 +58,11 @@ $code-color: $brand-blue;
 
 .reveal .slide.discussion h2::before {
   content: "Discussion · ";
+  font-weight: 400;
+}
+
+.reveal .slide.keypoint h2::before {
+  content: "Key points · ";
   font-weight: 400;
 }
 
