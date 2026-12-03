@@ -102,7 +102,7 @@
     code span.vs { color: #032f62; } /* VerbatimString */
     code span.wa { color: #ff5555; } /* Warning */
   </style>
-  <link rel="stylesheet" href="index_files/libs/revealjs/dist/theme/quarto-d9c9d339492ae3071787ec4ec8c633a0.css">
+  <link rel="stylesheet" href="index_files/libs/revealjs/dist/theme/quarto-76a31b5d1f17c62a90effc7c8b9a4a5a.css">
   <link href="index_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="index_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="index_files/libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -337,6 +337,15 @@ e.g.&nbsp;a year-long hourly model → profile one day
 <li>How would you find out?</li>
 <li>What would be a good test case?</li>
 </ul>
+</section>
+<section id="introduction-to-profiling-1" class="slide level2 keypoint">
+<h2>Introduction to profiling</h2>
+<ul>
+<li>Profiling is a relatively quick process to analyse where time is being spent and identify bottlenecks during a program’s execution.</li>
+<li>Code should be profiled when ready for deployment if it will be running for more than a few minutes during its lifetime.</li>
+<li>The standard package for profiling in R is <strong>profvis</strong>.</li>
+<li>A representative test-case should be profiled.</li>
+</ul>
 <!-- ======================================================================= -->
 </section></section>
 <section>
@@ -433,6 +442,13 @@ Results vary a little each run
 <p class="muted">
 Too slow? Press <kbd>Esc</kbd> or the red stop button
 </p>
+</section>
+<section id="profiling-with-profvis-1" class="slide level2 keypoint">
+<h2>Profiling with profvis</h2>
+<ul>
+<li>R code can be profiled with the <code>profvis()</code> function from the <strong>profvis</strong> package.</li>
+<li>Profiling output displays the nested call hierarchy, along with time taken to run and memory allocated and released.</li>
+</ul>
 <!-- ======================================================================= -->
 </section></section>
 <section>
@@ -526,6 +542,15 @@ Too slow? Press <kbd>Esc</kbd> or the red stop button
 <li>For each fixed value of <code>k</code>, what is the effect of increasing <code>n</code>?</li>
 <li>Increasing which of <code>n</code> (number of levels) or <code>k</code> (number of replications) has the biggest impact on the performance of <code>gl()</code>?</li>
 </ol>
+</section>
+<section id="microbenchmarking-1" class="slide level2 keypoint">
+<h2>Microbenchmarking</h2>
+<ul>
+<li>Microbenchmarking is the most accurate way to compare the execution time of different R expressions that produce the same result</li>
+<li><strong>bench</strong> is a powerful package for microbenchmarking R code</li>
+<li><code>bench::mark()</code> compares the performance of different expressions</li>
+<li><code>bench::press()</code> compares the performance of the same expression over a grid of different parameters</li>
+</ul>
 <!-- ======================================================================= -->
 </section></section>
 <section>
@@ -610,6 +635,14 @@ Tell R <em>what</em> you want,<br>let it work out <em>how</em>
 <span id="cb10-12"><a href="" aria-hidden="true" tabindex="-1"></a>expect_<span class="sc">*</span>(<span class="fu">greeting</span>(<span class="st">"Ella"</span>), <span class="st">"Hello Ella"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Which <code>expect_*()</code> functions make these tests pass?</p>
 <p><span class="small"><em>BONUS: There are multiple <code>expect_*</code> functions that pass for q3. How many can you find? Which one is the best choice in this case and why?</em></span></p>
+</section>
+<section id="intro-to-optimisation" class="slide level2 keypoint">
+<h2>Intro to optimisation</h2>
+<ul>
+<li>When considering optimisation it is important to focus on the potential impact, both to the performance and maintainability of the code.</li>
+<li>Write tests to ensure that an expression or function produces an expected/correct output</li>
+<li>Rerun the tests after any changes to the implementation of the functions, to ensure the output is still correct.</li>
+</ul>
 <!-- ======================================================================= -->
 </section></section>
 <section>
@@ -750,6 +783,14 @@ Get to the underlying C code<br>as quickly as possible
 <p class="muted">
 Check the help pages!
 </p>
+</section>
+<section id="base-r-optimisations-1" class="slide level2 keypoint">
+<h2>Base R optimisations</h2>
+<ul>
+<li>Avoid extraneous function calls - get to the underlying C code as fast as possible</li>
+<li>Think in terms of whole vectors rather than individual elements, and take advantage of R’s built-in vectorisation</li>
+<li>Look at the help pages for base R functions to see if they contain any arguments or alternative versions which might speed-up calculations.</li>
+</ul>
 <!-- ======================================================================= -->
 </section></section>
 <section>
@@ -821,11 +862,21 @@ Check the help pages!
 <li>Which will scale best as <code>n</code> increases? Worst?</li>
 <li>Check with <code>bench::mark()</code>. At what <code>n</code> do differences appear?</li>
 </ul>
+</section>
+<section id="memory-management-1" class="slide level2 keypoint">
+<h2>Memory management</h2>
+<ul>
+<li>Names point to objects in memory. R copies an object only when you modify one that has more than one name (copy-on-modify).</li>
+<li>Use <code>tracemem()</code> to see when R copies an object.</li>
+<li>Avoid creating objects unnecessarily.</li>
+<li>Use the simplest data structure for your needs.</li>
+<li>Do not grow objects. Create them directly if you can. Otherwise, pre-allocate the memory before running a loop.</li>
+</ul>
 <!-- ======================================================================= -->
 </section></section>
 <section>
-<section id="monopoly" class="title-slide slide level1 center" data-background-color="#1a4f8b">
-<h1>Monopoly</h1>
+<section id="case-study-monopoly" class="title-slide slide level1 center" data-background-color="#1a4f8b">
+<h1>Case study: Monopoly</h1>
 
 </section>
 <section id="section" class="slide level2">
@@ -941,22 +992,6 @@ Slow for every table type
 <li>Better still: vectorise</li>
 </ol>
 </section>
-<section id="speed-up-a-loop" class="slide level2 exercise">
-<h2>Speed up a loop</h2>
-<countdown-timer id="timer-12" minutes="10" seconds="00" class="countdown" warn-when="0" update-every="1" play-sound="false" blink-colon="false" start-immediately="false" tabindex="0" style="right: 0;bottom: 0;">
- </countdown-timer>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="" aria-hidden="true" tabindex="-1"></a>flag_high <span class="ot">&lt;-</span> <span class="cf">function</span>(d, <span class="at">threshold =</span> <span class="fl">0.9</span>) {</span>
-<span id="cb17-2"><a href="" aria-hidden="true" tabindex="-1"></a>  d<span class="sc">$</span>high <span class="ot">&lt;-</span> <span class="cn">FALSE</span></span>
-<span id="cb17-3"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (i <span class="cf">in</span> <span class="fu">seq_len</span>(<span class="fu">nrow</span>(d))) {</span>
-<span id="cb17-4"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (d<span class="sc">$</span>value[i] <span class="sc">&gt;</span> threshold) d[i, <span class="st">"high"</span>] <span class="ot">&lt;-</span> <span class="cn">TRUE</span></span>
-<span id="cb17-5"><a href="" aria-hidden="true" tabindex="-1"></a>  }</span>
-<span id="cb17-6"><a href="" aria-hidden="true" tabindex="-1"></a>  d</span>
-<span id="cb17-7"><a href="" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb17-8"><a href="" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb17-9"><a href="" aria-hidden="true" tabindex="-1"></a>small_df <span class="ot">&lt;-</span> df[<span class="dv">1</span><span class="sc">:</span><span class="dv">10000</span>, ]</span>
-<span id="cb17-10"><a href="" aria-hidden="true" tabindex="-1"></a>small_tb <span class="ot">&lt;-</span> tb[<span class="dv">1</span><span class="sc">:</span><span class="dv">10000</span>, ]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Write a version with no loop. How much faster is it? How much less memory?</p>
-</section>
 <section id="reading-files" class="slide level2">
 <h2>Reading files</h2>
 <p><code>read.csv()</code> → <code>readr::read_csv()</code> → <code>data.table::fread()</code></p>
@@ -967,14 +1002,29 @@ slow → fast → fastest
 <p><code>data.table</code> is multithreaded: <code>getDTthreads()</code></p>
 </div>
 </section>
+<section id="grouped-summaries" class="slide level2 exercise">
+<h2>Grouped summaries</h2>
+<countdown-timer id="timer-13" minutes="10" seconds="00" class="countdown" warn-when="0" update-every="1" play-sound="false" blink-colon="false" start-immediately="false" tabindex="0" style="right: 0;bottom: 0;">
+ </countdown-timer>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="" aria-hidden="true" tabindex="-1"></a>base_res <span class="ot">&lt;-</span> <span class="fu">tapply</span>(df<span class="sc">$</span>value, df<span class="sc">$</span>group, mean)</span>
+<span id="cb17-2"><a href="" aria-hidden="true" tabindex="-1"></a>dplyr_res <span class="ot">&lt;-</span> tb <span class="sc">|&gt;</span></span>
+<span id="cb17-3"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">m =</span> <span class="fu">mean</span>(value), <span class="at">.by =</span> group) </span>
+<span id="cb17-4"><a href="" aria-hidden="true" tabindex="-1"></a>dt_res <span class="ot">&lt;-</span> dt[, .(<span class="at">m =</span> <span class="fu">mean</span>(value)), by <span class="ot">=</span> group]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<ol type="1">
+<li>Use <code>bench::mark()</code> to compare the three approaches above. Why do you need <code>check = FALSE</code>?</li>
+<li>Check that the three approaches give the same means. Look at each result first: what class is it, and what order are the groups in?</li>
+<li>Repeat the benchmark grouping by <code>site</code> (100,000 sites) instead of <code>group</code> (26 groups). What difference does this make?</li>
+</ol>
+</section>
 <section id="benchmarking-fairly" class="slide level2">
 <h2>Benchmarking fairly</h2>
 <ol type="1">
 <li>Results may not be identical: check separately</li>
 <li>By-reference code changes the input</li>
-<li>Repeated runs can get faster (indexes)</li>
-<li><code>mem_alloc</code> misses memory allocated in C</li>
 <li>Size matters: benchmark at realistic scale</li>
+<li><code>mem_alloc</code> misses memory allocated in C</li>
 </ol>
 </section>
 <section id="choosing-a-data-structure" class="slide level2">
@@ -1005,6 +1055,16 @@ slow → fast → fastest
 <li>How big is your data? Which operations are slowest?</li>
 <li>Would changing the data structure help, or changing <em>how</em> you use it?</li>
 <li>What would switching cost you?</li>
+</ul>
+</section>
+<section id="data-frames-1" class="slide level2 keypoint">
+<h2>Data frames</h2>
+<ul>
+<li><code>data.frame</code>, <code>tibble</code> and <code>data.table</code> are all lists of column vectors.</li>
+<li><code>data.frame</code> and <code>tibble</code> use copy-on-modify:</li>
+<li><code>data.table</code>’s <code>:=</code> and <code>set()</code> modify in place</li>
+<li>Modifying a table element by element in a loop is slow: extract column as a vector or, better, use vectorised operations.</li>
+<li>For grouping, joining, sorting and reading large files, <code>data.table</code> is usually fastest.</li>
 </ul>
 <!-- ======================================================================= -->
 </section></section>
@@ -1047,6 +1107,13 @@ Works with the <code>apply()</code> family, <strong>purrr</strong>, <strong>fore
 <span id="cb19-3"><a href="" aria-hidden="true" tabindex="-1"></a>nrolls <span class="ot">&lt;-</span> <span class="fu">sapply</span>(<span class="fu">seq_len</span>(N), snakes_ladders)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>How large does <code>N</code> need to be for parallel to be worth it?</p>
 <!-- ======================================================================= -->
+</section>
+<section id="parallel-computing-2" class="slide level2 keypoint">
+<h2>Parallel computing</h2>
+<ul>
+<li>Parallelising code can speed up the wall time</li>
+<li>The <strong>futurize</strong> package makes it incredibly simple to parallelise map-reduce code</li>
+</ul>
 </section></section>
 <section>
 <section id="good-software-engineering-practices" class="title-slide slide level1 center" data-background-color="#1a4f8b">
@@ -1094,6 +1161,14 @@ Works with the <code>apply()</code> family, <strong>purrr</strong>, <strong>fore
 <p>Only helps linear algebra · may clash with parallel code</p>
 <!-- ======================================================================= -->
 </div>
+</section>
+<section id="good-practices" class="slide level2 keypoint">
+<h2>Good practices</h2>
+<ul>
+<li>Keep your R version and R packages up-to-date</li>
+<li>Look for existing packages which already implement solutions to the bottlenecks you face</li>
+<li>Switch your BLAS library if your bottleneck is in linear algebra</li>
+</ul>
 </section></section>
 <section>
 <section id="next-steps" class="title-slide slide level1 center" data-background-color="#1a4f8b">
@@ -1115,6 +1190,13 @@ Works with the <code>apply()</code> family, <strong>purrr</strong>, <strong>fore
 <li><strong>Rust</strong> with <a href="https://extendr.rs/rextendr/"><strong>rextendr</strong></a>: newer, memory-safe</li>
 </ul>
 </section>
+<section id="next-steps-1" class="slide level2 keypoint">
+<h2>Next steps</h2>
+<ul>
+<li><a href="https://adv-r.hadley.nz">Advanced R</a> and <a href="https://csgillespie.github.io/efficientR/">Efficient R Programming</a></li>
+<li>Rewrite bottlenecks in a compiled language and interface to it in R (either C++ with Rcpp or Rust with rextendr)</li>
+</ul>
+</section>
 <section id="summary" class="slide level2">
 <h2>Summary</h2>
 <ol type="1">
@@ -1123,12 +1205,10 @@ Works with the <code>apply()</code> family, <strong>purrr</strong>, <strong>fore
 <li><strong>Optimise</strong>: vectorise, don’t grow, simple data structures</li>
 <li><strong>Benchmark</strong> to check it’s actually faster</li>
 </ol>
-<div class="fragment">
 <p class="big">
 <a href="https://bham-carpentries.github.io/pando-r/">bham-carpentries.github.io/pando-r</a>
 </p>
 
-</div>
 </section></section>
     </div>
   <div class="quarto-auto-generated-content" style="display: none;">
@@ -1345,6 +1425,44 @@ Works with the <code>apply()</code> family, <strong>purrr</strong>, <strong>fore
         ]
       });
     </script>
+    
+    <script>
+      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
+      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
+      // slide changes (different for each slide format).
+      (function () {
+        // dispatch for htmlwidgets
+        function fireSlideEnter() {
+          const event = window.document.createEvent("Event");
+          event.initEvent("slideenter", true, true);
+          window.document.dispatchEvent(event);
+        }
+
+        function fireSlideChanged(previousSlide, currentSlide) {
+          fireSlideEnter();
+
+          // dispatch for shiny
+          if (window.jQuery) {
+            if (previousSlide) {
+              window.jQuery(previousSlide).trigger("hidden");
+            }
+            if (currentSlide) {
+              window.jQuery(currentSlide).trigger("shown");
+            }
+          }
+        }
+
+        // hookup for slidy
+        if (window.w3c_slidy) {
+          window.w3c_slidy.add_observer(function (slide_num) {
+            // slide_num starts at position 1
+            fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
+          });
+        }
+
+      })();
+    </script>
+
     <script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
