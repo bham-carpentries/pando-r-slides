@@ -96,3 +96,7 @@ $code-color: $brand-blue;
 .reveal table {
   font-size: 0.75em;
 }
+
+.reveal pre.numberSource code > span > a:first-child::before {
+  color: #aaaaaa;
+}

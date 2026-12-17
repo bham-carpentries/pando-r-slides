@@ -8,7 +8,6 @@ format:
     hash: true
     center: false
     transition: none
-    code-line-numbers: false
     highlight-style: github
     link-external-newwindow: true
     footer: "[bham-carpentries.github.io/pando-r](https://bham-carpentries.github.io/pando-r/)"
@@ -42,11 +41,12 @@ countdown:
 - **Benchmark**: compare alternatives with **bench**
 - **Recognise**: spot coding patterns that are known to be slow
 - **Rewrite**: speed up a bottleneck without changing its output
+
 ## Setup check
 
 ```r
 install.packages(
-  c("profvis", "bench", "tinytest", "futurize", "tictoc")
+  c("profvis", "bench", "tinytest", "dplyr", "data.table", "futurize", "tictoc")
 )
 
 install.packages(
@@ -154,7 +154,7 @@ A **sampling profiler**: every few milliseconds it pauses and records
 
 :::: {.columns}
 ::: {.column width="50%"}
-```r
+```{r}
 top_level <- function() {
   profvis::pause(0.1)
   middle_level()
@@ -170,11 +170,11 @@ bottom_level <- function() {
 ```
 :::
 ::: {.column width="50%"}
-After 0.1s:<br>`pause`, `top_level`
+After 0.099s:<br>`pause`, `top_level`
 
-After 0.2s:<br>`pause`, `middle_level`, `top_level`
+After 0.199s:<br>`pause`, `middle_level`, `top_level`
 
-What is the call stack after **0.3s**? After **0.4s**?
+What is the call stack after **0.299s**? After **0.399s**?
 :::
 ::::
 
@@ -606,7 +606,7 @@ Explore the output, looking at least three levels up in the call-stack.
 Most time in `simulate_monopoly()` is spent in the function `move_square()`. 
 
 1. Use `View(move_square)` to view the source code. Copy the code to a new .R file and rename the function `move_square2`. 
-2. Edit `move_square2()` to speed up the bottlenecks identified in the previous challenge within that function.
+2. Edit `move_square2()` to speed up the bottlenecks identified in the previous challenge within that function. Make at least **three** improvements.
 
 ## Benchmarking {.exercise}
 
@@ -702,12 +702,12 @@ library(data.table)
 set.seed(42)
 n <- 1e6
 make_data <- function(n) {
-   data.frame(
+  data.frame(
       id    = sample(n),
       group = sample(letters, n, replace = TRUE),
       site  = sample(1e5, n, replace = TRUE),
       value = runif(n)
-   )
+  )
 }
 df <- make_data(n)
 tb <- as_tibble(df)
